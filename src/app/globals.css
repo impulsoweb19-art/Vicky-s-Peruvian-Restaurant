@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+
+/* ============================================================================
+ * TOKENS DE DISEÑO — Vicky's Peruvian Restaurant
+ * Paleta: rojo carmesí peruano, dorado premium, crema/hueso, café oscuro,
+ * verde selva. Tipografía: Fraunces (serif editorial) + Inter (sans limpia).
+ * ========================================================================== */
+:root {
+  --color-crimson: #c8102e;
+  --color-crimson-dark: #9c0c23;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e2c785;
+  --color-cream: #fbf3e7;
+  --color-cream-dim: #f2e6d3;
+  --color-espresso: #241712;
+  --color-espresso-light: #362119;
+  --color-jungle: #1f3d2b;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-crimson: var(--color-crimson);
+  --color-crimson-dark: var(--color-crimson-dark);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-cream: var(--color-cream);
+  --color-cream-dim: var(--color-cream-dim);
+  --color-espresso: var(--color-espresso);
+  --color-espresso-light: var(--color-espresso-light);
+  --color-jungle: var(--color-jungle);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  --animate-glow: glow 2.4s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(201, 162, 75, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(201, 162, 75, 0.75));
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Failsafe del telón de intro: si el JS no arranca, el telón se retira solo
+ * a los 4s y deja ver el contenido renderizado en el servidor.
+ * Con JS normal, React desmonta el telón en milisegundos y esto no se nota. */
+.intro-shield {
+  animation: intro-shield-failsafe 0.6s ease 4s forwards;
+}
+
+@keyframes intro-shield-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Ken Burns sutil para el video/imagen de fondo del Hero */
+@keyframes kenburns {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+html {
+  scroll-behavior: auto;
+  background: var(--color-cream);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-crimson);
+  color: var(--color-cream);
+}
+
+/* Foco visible accesible, coherente con la marca */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Textura de papel muy sutil, usada como fondo discreto en secciones claras */
+.texture-paper {
+  background-image:
+    radial-gradient(rgba(36, 23, 18, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Patrón textil andino discreto en línea, usado como separador/acento SVG */
+.andean-divider {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-gold) 0px,
+    var(--color-gold) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  height: 2px;
+  opacity: 0.5;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Respeta prefers-reduced-motion globalmente: neutraliza animaciones/transiciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .container-edge {
+    @apply mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-16;
+  }
+}
